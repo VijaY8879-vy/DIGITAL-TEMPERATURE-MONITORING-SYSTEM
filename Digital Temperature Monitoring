@@ -1,0 +1,24 @@
+#include <LiquidCrystal.h>
+LiquidCrystal lcd(12, 11, 5, 4, 3, 2);
+int tempPin = A0;
+int fan = 8;
+void setup() {
+  lcd.begin(16, 2);
+  pinMode(fan, OUTPUT);
+  lcd.print("Temp Monitor");
+}
+void loop() {
+  int reading = analogRead(tempPin);
+  float voltage = reading * 5.0 / 1023.0;
+  float temperature = voltage * 100; // LM35 gives 10mV per °C
+  lcd.setCursor(0, 1);
+  lcd.print("Temp: ");
+  lcd.print(temperature);
+  lcd.print("C   ");
+  if (temperature > 30) {
+    digitalWrite(fan, HIGH);
+  } else {
+    digitalWrite(fan, LOW);
+  }
+  delay(1000);
+}
